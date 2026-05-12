@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+*.spec.bak
+
+# Generated binaries and archives
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+压缩包/
+
+# Packet captures and generated analysis artifacts
+*.pcap
+*.pcapng
+*.cap
+*.csv
+*.xlsx
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

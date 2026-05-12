@@ -1,0 +1,25 @@
+@echo off
+REM ==========================================================
+REM 一键打包脚本 - 适用于 Windows + PyInstaller
+REM 使用前请确认已安装 pyinstaller: pip install pyinstaller
+REM ==========================================================
+
+echo [1/4] 清理旧的 build、dist 文件夹...
+rmdir /s /q build 2>nul
+rmdir /s /q dist 2>nul
+del /q UI.spec 2>nul
+
+echo [2/4] 开始打包 UI.py ...
+pyinstaller --onefile --noconsole ^
+ --hidden-import=scapy.all ^
+ --hidden-import=tkinter ^
+ --add-data "%PYTHONHOME%\Lib\site-packages\matplotlib\mpl-data;matplotlib\mpl-data" ^
+ UI.py
+
+echo [3/4] 打包完成，生成文件位于 dist\UI.exe
+echo ----------------------------------------------------------
+echo 如果运行时图形仍然不显示，请检查 matplotlib backend 设置:
+echo 在 UI.py 顶部添加: import matplotlib; matplotlib.use('TkAgg')
+echo ----------------------------------------------------------
+
+pause
